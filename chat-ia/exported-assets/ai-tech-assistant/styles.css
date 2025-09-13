@@ -1,0 +1,55 @@
+/* Bloqueador de Anúncios do YouTube - Estilos */
+
+/* Oculta containers de anúncios */
+.video-ads,
+.ytp-ad-module,
+.ytp-ad-player-overlay,
+.ytp-ad-image-overlay,
+.ytp-ad-text-overlay,
+.ytp-ad-overlay-container,
+#player-ads,
+.masthead-ad-control,
+#watch-channel-brand-div,
+.ytd-promoted-sparkles-web-renderer,
+.ytd-ad-slot-renderer,
+.ytd-banner-promo-renderer,
+ytd-display-ad-renderer,
+ytd-promoted-video-renderer,
+ytd-companion-slot-renderer,
+.ytd-player-legacy-desktop-watch-ads-renderer,
+ytd-action-companion-ad-renderer {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    width: 0 !important;
+}
+
+/* Oculta anúncios na sidebar */
+#secondary ytd-promoted-sparkles-web-renderer,
+#secondary .ytd-compact-promoted-video-renderer {
+    display: none !important;
+}
+
+/* Oculta anúncios na página inicial */
+ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+ytd-rich-item-renderer:has(.ytd-display-ad-renderer) {
+    display: none !important;
+}
+
+/* Oculta banners promocionais */
+.ytd-banner-promo-renderer,
+.ytd-statement-banner-renderer {
+    display: none !important;
+}
+
+/* Remove espaçamento de anúncios removidos */
+.html5-video-container .ytp-ad-overlay-container + * {
+    margin-top: 0 !important;
+}
+
+/* Garante que o vídeo principal fique visível */
+.html5-main-video {
+    display: block !important;
+    visibility: visible !important;
+}

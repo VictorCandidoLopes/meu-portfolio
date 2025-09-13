@@ -1,0 +1,152 @@
+*{
+    margin: 0 auto;
+    font-family: sans-serif;
+    box-sizing: border-box;
+    background: linear-gradient(rgb(100, 100, 173), rgb(42, 42, 121), rgb(51, 51, 128)) ;
+    position: relative;
+}
+
+body{
+    background: url(./img/cadeado4.png);
+    
+    background-size: 100px 100px ;
+    background-position: -15px  10px;
+    width: 100vw;
+    height:100vh; ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.container{
+    position:absolute;
+    border-style: none;
+    padding: 20px;
+    border-radius: 10px;
+    background: rgb(26, 9, 85);
+    transition: 0.5s;
+} 
+
+.container:hover{
+    transform: scale(1.1);
+}
+
+
+h1{
+    text-align: center;
+    color: #f2f2f2;
+    background: rgb(26, 9, 85);
+
+}
+.container-input{
+    max-width: 480px;
+    margin: 25px 0 30px 0;
+    text-align: center ;
+    background: rgb(26, 9, 85);
+
+
+    
+}
+
+.container-input span{
+    color: #f2f2f2;
+    font-size: 22px;
+    background: rgb(26, 9, 85);
+
+}
+
+.slider{
+    -webkit-appearance: none;
+    width: 100%;
+    border-radius: 10px;
+    background-color: #f3d8d8;
+    height:2px;
+    outline: none;
+    margin-top: 50px;
+}
+
+.button-cta{
+    height: 40px;
+    background: #21b95c;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 40px;
+    color: #f2f2f2;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 1.5s;
+}
+
+.button-cta:hover{
+    transform: scale(1.1);
+}
+
+.container-password{
+    
+    max-width: 480px;
+    margin: 14px 0;
+    display: flex;
+    align-items: center;
+    flex-direction: column; 
+    cursor: pointer;
+    background: rgb(26, 9, 85);
+
+    
+}
+
+.title{
+    text-align: center;
+    color: #f2f2f2;
+    font-size: 28px;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    background: rgb(26, 9, 85);
+    
+}
+
+.password{
+    padding: 15px;
+    max-width: 255px;
+    height: 40px;
+    background: rgba(202, 200, 240, 0.4);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #111111;
+    border: none;
+    transition: transform 0.5s;
+
+}
+
+.password:hover{
+    transform: scale(1.05);
+}
+
+.tooltip{
+    color:#faf7f7;
+    position: relative;
+    top: 20px;
+    padding: 6px 8px;
+    background: rgb(15, 15,15);
+    text-align: center;
+    font-size: 16px;
+    border-radius: 5px;
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.5s ease-in-out;
+    
+}
+
+.container-password:hover .tooltip{
+    visibility: visible;
+    bottom: 50px;
+    opacity: 1;
+}
+
+.hide{
+    display: none;
+}
+

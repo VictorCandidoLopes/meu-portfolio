@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio Victor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- <-- Cabeçalho com navegação -->
+  <header>
+    <!-- // Navegação com logo e links -->
+    <nav>
+
+      <img src="/img/logo_victor.png" alt="logo_victor" class="logo" />
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+      <ul class="menu" id="menu">
+        <li><a href="#home">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Seção inicial com imagem de fundo e texto -->
+  <section id="home" class="hero">
+    <!-- // Imagem de fundo com efeito de paralaxe -->
+    <div class="hero-content">
+      <!-- // Texto de boas-vindas e botão -->
+      <h2>👾 Olá, meu nome é Victor.</h2> <br>
+      <h3>Sou um desenvolvedor apaixonado por tecnologia, com forte compromisso em entregar soluções de alta
+        performance, inovação e qualidade. <br> Estou aberto a oportunidades em diversas áreas da tecnologia, pronto
+        para enfrentar desafios e contribuir com soluções de impacto.</h3>
+      <a href="#portfolio" class="btn">Ver Projetos</a>
+    </div>
+
+  </section>
+  <!-- // Seções adicionais com fade-in -->
+  <section id="sobre" class="fade-in">
+    <!-- // Seção sobre mim com descrição e imagem -->
+    <h2>Sobre Mim</h2>
+    <p>Sou apaixonado por tecnologia, jogos e interfaces modernas. Busco oportunidades para aplicar minhas habilidades
+      em projetos reais e criativos. Sou um profissional dedicado e versátil, com experiência prática em desenvolvimento
+      de aplicações web modernas, responsivas e com design fluido e interativo. Trago criatividade, dinamismo e uma
+      visão multidisciplinar aos meus projetos, buscando criar interfaces e sistemas eficientes, responsivos e
+      envolventes. Meu objetivo é oferecer experiências superiores para os usuários, independente do segmento, sempre
+      com máximo desempenho e excelência técnica. <br>Tenho conhecimentos em tecnologia e segurança cibernética,
+      aplicando soluções criativas para problemas complexos. Ao longo dos meus projetos, demonstrei habilidade para
+      criar interfaces intuitivas e funcionais, implementar funcionalidades personalizadas e corrigir erros para
+      garantir a performance ideal dos sistemas. Minha abordagem é orientada para a qualidade, inovação e usabilidade,
+      sempre buscando entregar resultados que superem as expectativas.</p>
+  </section>
+
+  <!-- // Seção de serviços com cards -->
+  <section id="servicos" class="fade-in">
+    <h2>Serviços</h2>
+    <div class="servicos-grid">
+      <div class="servico-card">💻 Desenvolvimento Web</div>
+      <div class="servico-card">🎮 Design Gamer</div>
+      <div class="servico-card">📱 Sites Responsivos</div>
+    </div>
+  </section>
+
+  <!-- // Seção de portfólio com filtros e grid de projetos -->
+
+  <section id="portfolio" class="fade-in" style="position: relative;">
+
+    <!-- // Título e descrição do portfólio -->
+    <h2>🧠 Meus Projetos</h2>
+    <p>Confira alguns dos trabalhos que desenvolvi com foco em design, tecnologia e experiência do usuário.</p>
+
+    <!-- Filtros por categoria -->
+    <div class="filtros">
+      <button data-filter="todos" class="ativo">Todos</button>
+      <button data-filter="web">Web</button>
+      <button data-filter="mobile">Mobile</button>
+      <button data-filter="ui">UI/UX</button>
+    </div>
+
+    <!-- Grid de projetos -->
+
+    <!-- SEÇAO DE PROJETOS WEB -->
+
+    <div class="grid-portfolios">
+      <!-- GAMERHUB -->
+      <div class="card web">
+        <img src="/projeto_web/img/gamerhub-preview.png" alt="Projeto Web">
+        <h3>Site Gamer</h3>
+        <p>Plataforma para comunidade gamer com layout responsivo e tema neon.</p>
+        <a href="./projeto_web/gamerhub.html" target="_blank">🔗 Ver projeto</a>
+      </div>
+
+      <div class="card web">
+        <!-- E-COMMERCE -->
+        <img src="./e-commerce/img/neostore.png" alt="">
+        <h3>NeoStore</h3>
+        <p>Site e-commerce com visual minimalista e foco em usabilidade.</p>
+        <a href="./e-commerce/neostore.html" target="_blank">🔗 Ver projeto</a>
+      </div>
+
+
+
+      <div class="card web">
+        <!-- RELOGIO DIGITAL -->
+        <img src="./relogiodigital/assets/telarelogiodigital.gif" alt="">
+        <h3>Relógio Digital</h3>
+        <p>Relógio digital em tempo real.</p>
+        <a href="./relogiodigital/index.html" target="_blank">🔗 Ver projeto</a>
+      </div>
+
+
+
+      <div class="card web">
+        <!-- PAGINA DE CONTEUDO -->
+        <img src="./Pagina-de-conteudo/images/tela-pagina-conteudo.png" alt="">
+        <h3>Página</h3>
+        <p>Exemplo de pagina de conteúdo</p>
+        <a href="./pagina-de-conteudo/index.html" target="_blank">🔗 Ver projeto</a>
+      </div>
+
+      <div class="card web">
+        <!-- LANDING PAGE-->
+        <img src="./landing-page-pequenos-negocios/img/LANDINGPAGE.png" alt="">
+        <h3>LANDING PAGE</h3>
+        <p>Landing page pequenos negócios</p>
+        <a href="./landing-page-pequenos-negocios/index.html" target="_blank">🔗 Ver projeto</a>
+      </div>
+
+
+
+      <div class="card web">
+        <!-- SOUNDTUBE -->
+        <h3>🎶 Coldplay - A Sky Full Of Stars</h3>
+        <img src="./songtube/img/soundtube.png" alt="">
+        <h3>SoundTube</h3>
+        <p>Site de pesquisa de musicas.</p>
+        <a href="./songtube/index.html" target="_blank">🔗 Ver projeto</a>
+        </iframe>
+        <p>Vídeo hospedado no YouTube. Todos os direitos reservados à plataforma.</p>
+      </div>
+
+      <div class="card web">
+        <!-- // BLOQUEADOR DE ANÚNCIO -->
+        <h3>Extensão Google</h3>
+        <img src="./bloqueador-anuncio/img/img-block.png" alt="">
+        <h3>Bloqueador de Anúncio</h3>
+        <p>Extensão bloqueadora de anúncios Youtube</p>
+        <a href="./bloqueador-anuncio/popup.html" target="_blank">🔗 Ver projeto</a>
+
+        </p>
+      </div>
+
+
+      <!-- // Seção de projetos mobile com cards responsivos -->
+
+
+      <div class="card mobile">
+        <!-- // GAMMATCH -->
+        <img src="./projeto_mobile/login_gammatch.png" alt="Projeto Mobile">
+        <h3>App Cyberpunk</h3>
+        <p>Aplicativo com interface futurista e navegação fluida.</p>
+        <a href="./projeto_mobile/login.html" target="_blank">🔗 Ver projeto</a>
+      </div>
+
+      <div class="card mobile">
+        <!-- // IMC HEALTHCALC -->
+        <img src="./calculadora_imc/img/calculadora imc.png" alt="IMC HealthCalc">
+        <h3>IMC HealthCalc</h3>
+        <p>Calculadora médica mobile para análise de IMC com classificação e resultado.</p>
+        <a href="./calculadora_imc/imc.html" target="_blank">🔗 Ver projeto</a>
+      </div>
+
+      <div class="card mobile">
+        <!-- // APP CALCULADORA MEDICA -->
+        <img src="./appcalculadoramedica/img/tela.png" alt="App IMC HealthCalc">
+        <h3>App IMC HealthCalc</h3>
+        <p>Deshboard intuitivo para controle médico .</p>
+        <a href="./appcalculadoramedica/index.html" target="_blank">🔗 Ver projeto</a>
+      </div>
+
+      <div class="card mobile">
+        <!-- // APP TDAH ASSISTANT -->
+        <img src="./tdah-app/tdah-assistant/img/img-app-tdah.png" alt="App IMC HealthCalc">
+        <h3>FocusAid</h3>
+        <p>Voltado para pacientes com TDAH, mas melhor organização e produtividade .</p>
+        <a href="./tdah-app/index.html" target="_blank">🔗 Ver projeto</a>
+      </div>
+
+      <!-- // Seção de UI/UX com projetos específicos  -->
+
+      <div class="card ui">
+        <!-- // STREAMPULSE -->
+        <img src="./projeto_dashboard/deshboard.png" alt="StreamPulse Dashboard">
+        <h3>StreamPulse</h3>
+        <p>Dashboard interativo com dados de audiência e engajamento em tempo real.</p>
+        <a href="./projeto_dashboard/streampulse.html" target="_blank">🔗 Ver projeto</a>
+      </div>
+
+      <div class="card ui">
+        <!-- // CHAT IA -->
+        <img src="./chat-ia/img/img-chat.png" alt="Chat IA">
+        <h3>IA Tech</h3>
+        <p>Font-end interativo simulador Chat voltado para tecnologia.</p>
+        <a href="./chat-ia/index.html" target="_blank">🔗 Ver projeto</a>
+      </div>
+
+      <div class="card ui">
+        <!-- GERADOR DE SENHAS -->
+        <img src="./gerador de senha/assets/img/img-gerador.png" alt="Gerador de Senhas">
+        <h3>Gerador de senhas</h3>
+        <p>Gerador de senhas aleatórias, para você que precisa de uma senha segura.</p>
+        <a href="./gerador de senha/index.html" target="_blank">🔗 Ver projeto</a>
+      </div>
+
+
+
+
+    </div>
+  </section>
+  <!-- // Seção de contato com formulário -->
+  <section id="contato" class="fade-in">
+
+
+    <h2>Contato</h2>
+    <!-- // Formulário de contato atualizado para o email específico -->
+    <form action="https://formspree.io/f/movlbqqy" method="POST">
+      <!-- Campo oculto para o assunto do email -->
+      <input type="hidden" name="_subject" value="Nova mensagem do portfólio">
+
+      <!-- Campo oculto para página de retorno após envio -->
+      <input type="hidden" name="_next" value="https://victorcandidolopes1.github.io/obrigado.html">
+
+      <!-- Campo oculto para configurar idioma -->
+      <input type="hidden" name="_language" value="pt">
+
+      <!-- Campos do formulário -->
+      <input type="text" name="name" placeholder="Seu nome" required>
+      <input type="email" name="email" placeholder="Seu email" required>
+      <textarea name="message" placeholder="Mensagem" required></textarea>
+
+      <!-- Botão de envio -->
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+  <div class="bg-tech-decor"></div>
+
+
+  <footer>
+    <!-- // Rodapé com direitos autorais -->
+    <p>© 2025 Victor. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

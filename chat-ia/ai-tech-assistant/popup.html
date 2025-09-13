@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloqueador de Anúncios do YouTube</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <img src="icons/icon48.png" alt="Logo">
+                <h1>YouTube Ad Blocker</h1>
+            </div>
+            <div class="status" id="status">
+                <span class="status-indicator active" id="statusIndicator"></span>
+                <span id="statusText">Ativo</span>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="adsBlocked">0</span>
+                    <span class="stat-label">Anúncios Bloqueados</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="control-item">
+                    <label class="toggle">
+                        <input type="checkbox" id="enabledToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="control-label">Bloqueador Ativo</span>
+                </div>
+
+                <div class="control-item">
+                    <label class="toggle">
+                        <input type="checkbox" id="blockVideoAds" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="control-label">Bloquear Anúncios de Vídeo</span>
+                </div>
+
+                <div class="control-item">
+                    <label class="toggle">
+                        <input type="checkbox" id="blockDisplayAds" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="control-label">Bloquear Anúncios de Exibição</span>
+                </div>
+
+                <div class="control-item">
+                    <label class="toggle">
+                        <input type="checkbox" id="autoSkip" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="control-label">Pular Anúncios Automaticamente</span>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Versão 1.0.0</p>
+            <p>Bloqueie anúncios e assista tranquilamente!</p>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

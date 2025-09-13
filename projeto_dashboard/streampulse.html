@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamPulse Dashboard</title>
+  <link rel="stylesheet" href="streampulse.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="dashboard">
+    <header>
+      <h1>📈 StreamPulse</h1>
+      <p>Dashboard de desempenho em tempo real</p>
+    </header>
+
+    <section class="stats">
+      <div class="card">
+        <h2>👥 Visualizações</h2>
+        <p id="views">0</p>
+      </div>
+      <div class="card">
+        <h2>💬 Comentários</h2>
+        <p id="comments">0</p>
+      </div>
+      <div class="card">
+        <h2>❤️ Likes</h2>
+        <p id="likes">0</p>
+      </div>
+    </section>
+
+    <section class="chart">
+      <h3>Engajamento por dia</h3>
+      <canvas id="engajamentoChart"></canvas>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="streampulse.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusAid - Assistente TDAH</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>FocusAid</h1>
+            <div class="user-stats">
+                <div class="level">Nível <span id="user-level">1</span></div>
+                <div class="points"><span id="user-points">0</span> pts</div>
+                <div class="streak">🔥 <span id="user-streak">0</span></div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Tab -->
+            <div id="home-tab" class="tab-content active">
+                <div class="dashboard">
+                    <div class="mood-section">
+                        <h3>Como você está hoje?</h3>
+                        <div class="mood-selector">
+                            <button class="mood-btn" data-mood="muito-feliz">😄</button>
+                            <button class="mood-btn" data-mood="feliz">😊</button>
+                            <button class="mood-btn" data-mood="neutro">😐</button>
+                            <button class="mood-btn" data-mood="triste">😞</button>
+                            <button class="mood-btn" data-mood="muito-triste">😢</button>
+                        </div>
+                    </div>
+
+                    <div class="motivation-section">
+                        <div class="daily-quote">
+                            <p id="motivational-quote">Você é capaz de grandes coisas! Um passo de cada vez. 🌟</p>
+                        </div>
+                    </div>
+
+                    <div class="today-section">
+                        <h3>Prioridades de Hoje</h3>
+                        <div id="priority-tasks" class="priority-tasks">
+                            <div class="empty-state">
+                                <p>Nenhuma tarefa prioritária ainda</p>
+                                <button class="btn btn--primary" onclick="switchTab('tarefas')">Adicionar Tarefa</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-timer">
+                        <h3>Timer Rápido</h3>
+                        <div class="timer-display">
+                            <div class="timer-circle">
+                                <span id="quick-timer-display">25:00</span>
+                            </div>
+                            <div class="timer-controls">
+                                <button id="quick-start-btn" class="btn btn--primary btn--lg">Iniciar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarefas Tab -->
+            <div id="tarefas-tab" class="tab-content">
+                <div class="tasks-section">
+                    <div class="section-header">
+                        <h2>Minhas Tarefas</h2>
+                        <button id="add-task-btn" class="btn btn--primary">+ Nova Tarefa</button>
+                    </div>
+
+                    <div class="task-categories">
+                        <div class="category-filter">
+                            <button class="filter-btn active" data-category="todas">Todas</button>
+                            <button class="filter-btn" data-category="trabalho">💼 Trabalho</button>
+                            <button class="filter-btn" data-category="pessoal">🏠 Pessoal</button>
+                            <button class="filter-btn" data-category="saude">🏃 Saúde</button>
+                        </div>
+                    </div>
+
+                    <div id="tasks-list" class="tasks-list"></div>
+
+                    <div class="routine-section">
+                        <h3>Rotina Diária</h3>
+                        <div class="routine-items">
+                            <div class="routine-item">
+                                <input type="checkbox" id="routine1" class="routine-checkbox">
+                                <label for="routine1">Beber água (8 copos)</label>
+                            </div>
+                            <div class="routine-item">
+                                <input type="checkbox" id="routine2" class="routine-checkbox">
+                                <label for="routine2">Exercitar-se (15 min)</label>
+                            </div>
+                            <div class="routine-item">
+                                <input type="checkbox" id="routine3" class="routine-checkbox">
+                                <label for="routine3">Meditar (5 min)</label>
+                            </div>
+                            <div class="routine-item">
+                                <input type="checkbox" id="routine4" class="routine-checkbox">
+                                <label for="routine4">Organizar ambiente</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timer Tab -->
+            <div id="timer-tab" class="tab-content">
+                <div class="timer-section">
+                    <h2>Modo Foco</h2>
+                    
+                    <div class="timer-presets">
+                        <button class="preset-btn" data-minutes="15">15 min</button>
+                        <button class="preset-btn active" data-minutes="25">25 min</button>
+                        <button class="preset-btn" data-minutes="45">45 min</button>
+                    </div>
+
+                    <div class="main-timer">
+                        <div class="timer-circle-large">
+                            <svg class="progress-ring" width="200" height="200">
+                                <circle cx="100" cy="100" r="90" stroke="#e6e6e6" stroke-width="8" fill="none"/>
+                                <circle id="progress-circle" cx="100" cy="100" r="90" stroke="#4A90E2" stroke-width="8" fill="none" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+                            </svg>
+                            <div class="timer-text">
+                                <span id="main-timer-display">25:00</span>
+                                <div class="timer-label">minutos</div>
+                            </div>
+                        </div>
+
+                        <div class="timer-controls-main">
+                            <button id="start-pause-btn" class="btn btn--primary btn--lg">Iniciar</button>
+                            <button id="stop-btn" class="btn btn--secondary">Parar</button>
+                        </div>
+
+                        <div class="session-info">
+                            <div class="pomodoros-today">
+                                <span>Pomodoros hoje: <strong id="pomodoros-count">0</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="focus-mode-toggle">
+                        <label class="toggle">
+                            <input type="checkbox" id="focus-mode">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span>Modo Foco (escurece interface)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progresso Tab -->
+            <div id="progresso-tab" class="tab-content">
+                <div class="progress-section">
+                    <h2>Seu Progresso</h2>
+                    
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-number" id="tasks-completed">0</div>
+                            <div class="stat-label">Tarefas Completas</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="total-points">0</div>
+                            <div class="stat-label">Total de Pontos</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="current-streak">0</div>
+                            <div class="stat-label">Sequência Atual</div>
+                        </div>
+                    </div>
+
+                    <div class="achievements-section">
+                        <h3>Conquistas</h3>
+                        <div id="achievements-list" class="achievements-list">
+                            <div class="achievement locked" data-achievement="primeira-tarefa">
+                                <span class="achievement-icon">🎯</span>
+                                <div class="achievement-text">
+                                    <strong>Primeira Tarefa</strong>
+                                    <p>Complete sua primeira tarefa</p>
+                                </div>
+                            </div>
+                            <div class="achievement locked" data-achievement="pomodoro-master">
+                                <span class="achievement-icon">⏰</span>
+                                <div class="achievement-text">
+                                    <strong>Mestre do Pomodoro</strong>
+                                    <p>Complete 5 sessões de Pomodoro</p>
+                                </div>
+                            </div>
+                            <div class="achievement locked" data-achievement="streak-warrior">
+                                <span class="achievement-icon">🔥</span>
+                                <div class="achievement-text">
+                                    <strong>Guerreiro da Sequência</strong>
+                                    <p>Mantenha uma sequência de 7 dias</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="weekly-progress">
+                        <h3>Progresso da Semana</h3>
+                        <div class="week-chart">
+                            <div class="day-progress" data-day="dom">
+                                <div class="day-bar"><span class="bar-fill" style="height: 0%"></span></div>
+                                <span>Dom</span>
+                            </div>
+                            <div class="day-progress" data-day="seg">
+                                <div class="day-bar"><span class="bar-fill" style="height: 0%"></span></div>
+                                <span>Seg</span>
+                            </div>
+                            <div class="day-progress" data-day="ter">
+                                <div class="day-bar"><span class="bar-fill" style="height: 0%"></span></div>
+                                <span>Ter</span>
+                            </div>
+                            <div class="day-progress" data-day="qua">
+                                <div class="day-bar"><span class="bar-fill" style="height: 0%"></span></div>
+                                <span>Qua</span>
+                            </div>
+                            <div class="day-progress" data-day="qui">
+                                <div class="day-bar"><span class="bar-fill" style="height: 0%"></span></div>
+                                <span>Qui</span>
+                            </div>
+                            <div class="day-progress" data-day="sex">
+                                <div class="day-bar"><span class="bar-fill" style="height: 0%"></span></div>
+                                <span>Sex</span>
+                            </div>
+                            <div class="day-progress" data-day="sab">
+                                <div class="day-bar"><span class="bar-fill" style="height: 0%"></span></div>
+                                <span>Sab</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configurações Tab -->
+            <div id="config-tab" class="tab-content">
+                <div class="settings-section">
+                    <h2>Configurações</h2>
+                    
+                    <div class="setting-group">
+                        <h3>Tema</h3>
+                        <div class="theme-selector">
+                            <button class="theme-btn active" data-theme="light">☀️ Claro</button>
+                            <button class="theme-btn" data-theme="dark">🌙 Escuro</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>Notificações</h3>
+                        <label class="toggle">
+                            <input type="checkbox" id="notifications-enabled" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span>Ativar notificações</span>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>Som</h3>
+                        <label class="toggle">
+                            <input type="checkbox" id="sound-enabled" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span>Ativar sons</span>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>Dados</h3>
+                        <button id="reset-data-btn" class="btn btn--outline">Resetar Dados</button>
+                        <p class="setting-description">Remove todas as tarefas e progresso</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Início</span>
+            </button>
+            <button class="nav-btn" data-tab="tarefas">
+                <span class="nav-icon">📝</span>
+                <span class="nav-label">Tarefas</span>
+            </button>
+            <button class="nav-btn" data-tab="timer">
+                <span class="nav-icon">⏰</span>
+                <span class="nav-label">Timer</span>
+            </button>
+            <button class="nav-btn" data-tab="progresso">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Progresso</span>
+            </button>
+            <button class="nav-btn" data-tab="config">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Config</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="task-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nova Tarefa</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="task-form">
+                <div class="form-group">
+                    <label for="task-title">Título da Tarefa</label>
+                    <input type="text" id="task-title" class="form-control" placeholder="Ex: Responder e-mails importantes" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-category">Categoria</label>
+                    <select id="task-category" class="form-control">
+                        <option value="trabalho">💼 Trabalho</option>
+                        <option value="pessoal">🏠 Pessoal</option>
+                        <option value="saude">🏃 Saúde</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-priority">Prioridade</label>
+                    <select id="task-priority" class="form-control">
+                        <option value="alta">🔥 Alta (20 pts)</option>
+                        <option value="media" selected>⚡ Média (10 pts)</option>
+                        <option value="baixa">📋 Baixa (5 pts)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="is-priority"> Tornar prioritária
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline" onclick="closeTaskModal()">Cancelar</button>
+                    <button type="submit" class="btn btn--primary">Adicionar Tarefa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
